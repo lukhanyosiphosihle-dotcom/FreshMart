@@ -1,4 +1,4 @@
--- PART 1 | DATA QUALITY CHECKS (Task 3)
+-- PART 1 : DATA QUALITY CHECKS
 
 -- 1. Row counts and date coverage
 SELECT 'transactions' AS table_name, COUNT(*) AS row_count,
@@ -40,7 +40,7 @@ FROM freshmart.fresh.stockouts o
 LEFT JOIN freshmart.fresh.stores s ON o.store_id = s.store_id
 WHERE s.store_id IS NULL;
 
--- 5. Store names are NOT unique (e.g. "FreshMart George 1" is two stores) -> always join on store_id
+-- 5. Store names are NOT unique (e.g. "FreshMart George 1" is two stores)
 SELECT store_name, COUNT(*) AS stores_with_this_name
 FROM freshmart.fresh.stores
 GROUP BY store_name
@@ -58,7 +58,7 @@ FROM freshmart.fresh.stockouts
 GROUP BY category, note;
 
 
--- PART 2 | BUILD THE PROCESSED TABLE (Tasks 3 and 4)
+-- PART 2 | BUILD THE PROCESSED TABLE
 
 CREATE OR REPLACE TEMP VIEW freshmart_processed AS
 WITH stockout_by_store_day AS (
@@ -172,7 +172,7 @@ ORDER BY transaction_date, transaction_id;
 -- PART 3 | BUSINESS-QUESTION QUERIES 
 -- Run after Part 2. Each query (Q01 to Q16) answers one business question
 
--- Q01 | Is the decline real? Monthly trend of volume, basket value, items and revenue
+-- Q1 | Is the decline real? Monthly trend of volume, basket value, items and revenue
 WITH monthly AS (
     SELECT
         month_num, month_label,
@@ -256,7 +256,7 @@ FROM trip_monthly t
 INNER JOIN month_totals m ON t.month_num = m.month_num
 ORDER BY t.month_num, t.trip_type;
 
--- Q06 | Mix vs rate by half-year and loyalty segment (feeds the decomposition)
+-- Q06 | Mix vs rate by half-year and loyalty segment 
 WITH seg AS (
     SELECT
         half_year, loyalty_segment, trip_type,
